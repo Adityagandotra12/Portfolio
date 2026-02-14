@@ -104,19 +104,31 @@ var typed = new Typed(".typing-text", {
 });
 // <!-- typed js effect ends -->
 
-async function fetchData(type = "skills") {
-  let response;
-  type === "skills"
-    ? (response = await fetch("skills.json"))
-    : (response = await fetch("./projects/projects.json"));
-  const data = await response.json();
-  return data;
+function getBasePath() {
+  var path = window.location.pathname || "";
+  if (path.indexOf("/Portfolio") === 0) return "/Portfolio";
+  return "";
+}
+
+async function fetchData(type) {
+  type = type || "skills";
+  var base = getBasePath();
+  var url;
+  if (type === "skills") {
+    url = base ? base + "/skills.json" : "skills.json";
+  } else {
+    url = base ? base + "/projects/projects.json" : "./projects/projects.json";
+  }
+  var response = await fetch(url);
+  if (!response.ok) throw new Error("Failed to load " + url);
+  return response.json();
 }
 
 function showSkills(skills) {
-  let skillsContainer = document.getElementById("skillsContainer");
-  let skillHTML = "";
-  skills.forEach((skill) => {
+  var skillsContainer = document.getElementById("skillsContainer");
+  if (!skillsContainer || !Array.isArray(skills)) return;
+  var skillHTML = "";
+  skills.forEach(function (skill) {
     skillHTML += `
         <div class="bar">
               <div class="info">
@@ -129,29 +141,25 @@ function showSkills(skills) {
 }
 
 function showProjects(projects) {
-  let projectsContainer = document.querySelector("#work .box-container");
-  let projectHTML = "";
-  projects
-    .slice(0, 10)
-    .filter((project) => project.category != "android")
-    .forEach((project) => {
-      projectHTML += `
-        <div class="box tilt">
-      <img draggable="false" src="/Portfolio/assets/images/projects/${project.image.includes('.') ? project.image : project.image + '.png'}" alt="project" />
-      <div class="content">
-        <div class="tag">
-        <h3>${project.name}</h3>
-        </div>
-        <div class="desc">
-          <p>${project.desc}</p>
-          <div class="btns">
-            <a href="${project.links.view}" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="${project.links.code}" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>`;
-    });
+  var projectsContainer = document.querySelector("#work .box-container");
+  if (!projectsContainer) return;
+  var base = getBasePath();
+  var imgBase = base ? base + "/assets/images/projects/" : "./assets/images/projects/";
+  var projectHTML = "";
+  (projects || []).slice(0, 10).forEach(function (project) {
+    var imgFile = project.image && project.image.indexOf(".") > -1 ? project.image : (project.image || "project") + ".png";
+    projectHTML +=
+      '<div class="box tilt">' +
+      '<img draggable="false" src="' + imgBase + imgFile + '" alt="' + (project.name || "project") + '" />' +
+      '<div class="content">' +
+      '<div class="tag"><h3>' + (project.name || "Project") + "</h3></div>" +
+      '<div class="desc">' +
+      "<p>" + (project.desc || "") + "</p>" +
+      '<div class="btns">' +
+      '<a href="' + (project.links && project.links.view || "#") + '" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>' +
+      '<a href="' + (project.links && project.links.code || "#") + '" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>' +
+      "</div></div></div></div>";
+  });
   projectsContainer.innerHTML = projectHTML;
 
   // <!-- tilt js effect starts -->
@@ -172,12 +180,16 @@ function showProjects(projects) {
   srtop.reveal(".work .box", { interval: 200 });
 }
 
-fetchData().then((data) => {
-  showSkills(data);
+fetchData().then(function (data) {
+  showSkills(data || []);
+}).catch(function (err) {
+  console.warn("Could not load skills:", err);
 });
 
-fetchData("projects").then((data) => {
-  showProjects(data);
+fetchData("projects").then(function (data) {
+  showProjects(data || []);
+}).catch(function (err) {
+  console.warn("Could not load projects:", err);
 });
 
 // <!-- tilt js effect starts -->

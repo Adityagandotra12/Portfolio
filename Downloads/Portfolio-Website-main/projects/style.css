@@ -356,6 +356,11 @@ header .navbar ul li a:hover {
   font-size: 1.15rem;
 }
 
+/* Hide View & Code buttons until projects are live / on GitHub - remove this block to show again */
+.work .content .btns {
+  display: none !important;
+}
+
 @media screen and (max-width: 768px) {
   .work .box-container .grid-item {
     flex: 0 0 100%;

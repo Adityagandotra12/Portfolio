@@ -4,7 +4,7 @@ Portfolio website build using HTML5, CSS3, JavaScript and jQuery.
 
 **Live on GitHub Pages:** [https://adityagandotra12.github.io/Portfolio/](https://adityagandotra12.github.io/Portfolio/)
 
-*(Use repository name **Portfolio** — the site is configured for this base path.)*
+_(Use repository name **Portfolio** — the site is configured for this base path.)_
 
 ## 📌 Tech Stack
 

@@ -743,6 +743,13 @@ header .navbar ul li a:hover {
 .work .desc .btns .btn:hover {
   background: #310ae0f5;
 }
+
+/* Hide View & Code buttons until projects are live / on GitHub - remove this block to show again */
+.work .content .btns,
+.work .desc .btns {
+  display: none !important;
+}
+
 .work .viewall {
   display: flex;
   justify-content: center;

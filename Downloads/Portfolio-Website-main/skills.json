@@ -1,0 +1,60 @@
+[
+  {
+    "name": "React",
+    "icon": "https://img.icons8.com/color/48/react-native.png"
+
+  },
+  {
+    "name": "JavaScript",
+    "icon": "https://img.icons8.com/color/48/000000/javascript--v1.png"
+  },
+  {
+    "name": "Typescript",
+    "icon": "https://img.icons8.com/color/48/typescript.png"
+  },
+  {
+    "name": "Node.js",
+    "icon": "https://img.icons8.com/color/48/000000/nodejs.png"
+
+  },
+  {
+    "name": "HTML5",
+    "icon": "https://img.icons8.com/color/48/000000/html-5--v1.png"
+  },
+  {
+    "name": "CSS3",
+    "icon": "https://img.icons8.com/color/48/000000/css3.png"
+  },
+  {
+    "name": "MySQL",
+    "icon": "https://img.icons8.com/color/48/000000/sql.png"
+  },
+  {
+    "name": "SQL",
+    "icon": "https://img.icons8.com/color/48/000000/html-5--v1.png"
+  },
+  {
+    "name": "Azure",
+    "icon": "https://img.icons8.com/color/48/azure-1.png"
+  },
+  {
+    "name": "WPF",
+    "icon": "https://img.icons8.com/color/48/000000/net-framework.png"
+
+  },
+  {
+    "name": "GitHub",
+    "icon": "https://img.icons8.com/glyph-neue/48/ffffff/github.png"
+  },
+  {
+    "name": "MAUI",
+    "icon": "https://img.icons8.com/fluency/48/net-framework.png"
+  },
+  {
+    "name": "Rest APIs",
+    "icon": "https://img.icons8.com/color/48/000000/api.png"
+
+  }
+ 
+
+]

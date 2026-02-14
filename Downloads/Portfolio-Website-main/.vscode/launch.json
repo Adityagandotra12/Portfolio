@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Launch Chrome against localhost",
+      "url": "http://localhost:8080",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true, // Enables source maps for better debugging (for TypeScript/Webpack)
+      "trace": false, // Set to true for debugging logs if needed
+      "runtimeArgs": ["--remote-debugging-port=9222"], // Ensures Chrome debugging is enabled
+      "userDataDir": "${workspaceFolder}/.vscode/chrome-profile" // Avoids conflicts with existing Chrome sessions
+    }
+  ]
+}

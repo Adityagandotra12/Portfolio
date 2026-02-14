@@ -1,0 +1,42 @@
+[
+  {
+    "name": "BookShelf",
+    "desc": "A modern digital reading platform engineered with a secure, scalable book management system.",
+    "image": "bookshelf",
+    "category": "android",
+    "links": {
+      "view": "https://www.linkedin.com/posts/jigar-sable_androiddev-androidstudio-java-activity-6955224473822199808-JT0j",
+      "code": "https://github.com/Adityagandotra12/notystack-android"
+    }
+  },
+  {
+    "name": "Library Managment System",
+    "desc": "A centralized automation system designed to digitize and streamline library operations, optimize inventory management, and significantly reduce manual workflows.",
+    "image": "librarymangmentsystem.jpg",
+    "category": "android",
+    "links": {
+      "view": "https://www.linkedin.com/posts/jigar-sable_androiddev-androidstudio-java-activity-6955224473822199808-JT0j",
+      "code": "https://github.com/Adityagandotra12/weatherly-android"
+    }
+  },
+  {
+    "name": "Commercial Website For the Zyva",
+    "desc": "A  product landing page designed to elevate brand positioning and customer engagement.",
+    "image": "commercial.jpg",
+    "category": "android",
+    "links": {
+      "view": "https://www.linkedin.com/posts/jigar-sable_androiddev-androidstudio-java-activity-6955224473822199808-JT0j",
+      "code": "https://github.com/Adityagandotra12/sppu-prep-android"
+    }
+  },
+  {
+    "name": "Portfolio Website",
+    "desc": "Modern responsive visual story-telling portfolio showcasing projects, technical expertise, and professional journey.",
+    "image": "Portfolio.jpg",
+    "category": "android",
+    "links": {
+      "view": "https://www.linkedin.com/posts/jigar-sable_androiddev-androidstudio-java-activity-6955224473822199808-JT0j",
+      "code": "https://github.com/Adityagandotra12/newsbox-android"
+    }
+  }
+]
